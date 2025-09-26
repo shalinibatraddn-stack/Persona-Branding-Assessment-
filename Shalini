@@ -1,0 +1,660 @@
+import React, { useState } from 'react';
+import { ChevronRight, ChevronLeft, BarChart3, Target, Users, Clock, DollarSign, Star, AlertTriangle, CheckCircle, TrendingUp, Award, User, Briefcase } from 'lucide-react';
+
+const PersonalBrandingAssessment = () => {
+  const [currentSection, setCurrentSection] = useState(0);
+  const [responses, setResponses] = useState({});
+  const [showResults, setShowResults] = useState(false);
+
+  const sections = [
+    { title: "Goals & Vision", icon: Target, color: "bg-blue-500" },
+    { title: "Current Position", icon: User, color: "bg-green-500" },
+    { title: "Expertise & Interests", icon: Star, color: "bg-purple-500" },
+    { title: "Target Audience", icon: Users, color: "bg-orange-500" },
+    { title: "Resources & Commitment", icon: Clock, color: "bg-red-500" }
+  ];
+
+  const questions = {
+    0: [ // Goals & Vision
+      {
+        id: 'q1',
+        question: 'What specific career milestone do you want to achieve through personal branding in the next 12 months?',
+        options: [
+          'Get promoted to C-suite/senior leadership role',
+          'Land a board position or advisory role',
+          'Become a recognized industry thought leader',
+          'Launch my own consulting practice/business',
+          'Secure speaking opportunities at major conferences'
+        ]
+      },
+      {
+        id: 'q2',
+        question: 'How do you want to be known in your industry 3 years from now?',
+        options: [
+          'The go-to expert in my specialized field',
+          'An innovative leader driving industry transformation',
+          'A trusted advisor and strategic thinker',
+          'A successful entrepreneur/business owner',
+          'An influential voice shaping industry conversations'
+        ]
+      },
+      {
+        id: 'q3',
+        question: 'What is your primary motivation for building a personal brand?',
+        options: [
+          'Career advancement and better opportunities',
+          'Establishing thought leadership and credibility',
+          'Creating new business and revenue streams',
+          'Industry recognition and peer respect',
+          'Leaving a meaningful professional legacy'
+        ]
+      },
+      {
+        id: 'q4',
+        question: 'What does success look like for your personal brand? How will you measure it?',
+        options: [
+          'Specific career promotions and salary increases',
+          'Media mentions, speaking invitations, and industry awards',
+          'LinkedIn followers, engagement rates, and content reach',
+          'New business leads and revenue generation',
+          'Peer recognition and industry survey rankings'
+        ]
+      },
+      {
+        id: 'q5',
+        question: 'What timeline are you working with for your personal branding transformation?',
+        options: [
+          '6 months - need immediate impact and results',
+          '1 year - reasonable timeframe for significant progress',
+          '2-3 years - building a sustainable long-term presence',
+          '3-5 years - patient approach for comprehensive transformation',
+          'No specific timeline - ongoing professional development'
+        ]
+      }
+    ],
+    1: [ // Current Position
+      {
+        id: 'q6',
+        question: 'How would your colleagues currently describe you in three words?',
+        options: [
+          'Strategic, analytical, results-driven',
+          'Innovative, creative, forward-thinking',
+          'Collaborative, empathetic, inspiring',
+          'Reliable, detail-oriented, efficient',
+          'Visionary, bold, transformational'
+        ]
+      },
+      {
+        id: 'q7',
+        question: 'What are your top 3 professional strengths that differentiate you from peers?',
+        options: [
+          'Technical expertise and deep industry knowledge',
+          'Leadership skills and team management abilities',
+          'Strategic thinking and business acumen',
+          'Communication and relationship-building skills',
+          'Innovation and creative problem-solving'
+        ]
+      },
+      {
+        id: 'q8',
+        question: 'What\'s your current online presence like across LinkedIn, Twitter, and other platforms?',
+        options: [
+          'Very active with regular posting and engagement',
+          'Moderate presence with occasional updates',
+          'Basic profile but minimal activity or content',
+          'Professional profiles but no consistent strategy',
+          'Limited or no professional social media presence'
+        ]
+      },
+      {
+        id: 'q9',
+        question: 'How often do people in your industry seek your advice or opinions?',
+        options: [
+          'Daily - I\'m a go-to person for my expertise',
+          'Weekly - colleagues regularly consult with me',
+          'Monthly - occasional requests for input',
+          'Rarely - only close colleagues ask for advice',
+          'Never - I\'m not seen as an expert yet'
+        ]
+      },
+      {
+        id: 'q10',
+        question: 'What\'s currently holding you back from having a stronger professional presence?',
+        options: [
+          'Lack of time and competing priorities',
+          'Uncertainty about what to share or say',
+          'Limited knowledge of personal branding strategies',
+          'Fear of criticism or negative feedback',
+          'Company restrictions or cultural barriers'
+        ]
+      }
+    ],
+    2: [ // Expertise & Interests
+      {
+        id: 'q11',
+        question: 'What industry trends or topics do you follow most closely and feel passionate about discussing?',
+        options: [
+          'Artificial Intelligence and automation technologies',
+          'Sustainability and ESG (Environmental, Social, Governance)',
+          'Digital transformation and cloud technologies',
+          'Future of work and remote/hybrid models',
+          'Customer experience and personalization'
+        ]
+      },
+      {
+        id: 'q12',
+        question: 'Which areas of your expertise do you want to be recognized for?',
+        options: [
+          'Strategic leadership and business transformation',
+          'Innovation management and product development',
+          'Digital technology and data analytics',
+          'People management and organizational culture',
+          'Financial management and operational efficiency'
+        ]
+      },
+      {
+        id: 'q13',
+        question: 'What business challenges do you enjoy solving the most?',
+        options: [
+          'Complex strategic problems requiring analytical thinking',
+          'People and culture challenges in organizations',
+          'Process optimization and operational improvements',
+          'Technology implementation and digital adoption',
+          'Growth challenges and market expansion'
+        ]
+      },
+      {
+        id: 'q14',
+        question: 'What skills or knowledge areas are you currently developing?',
+        options: [
+          'Advanced data analytics and AI applications',
+          'Executive communication and public speaking',
+          'Digital marketing and social media strategy',
+          'International business and global markets',
+          'Sustainability and impact measurement'
+        ]
+      },
+      {
+        id: 'q15',
+        question: 'Which aspect of your work energizes you the most?',
+        options: [
+          'Solving complex problems and creating strategies',
+          'Leading teams and developing people',
+          'Building relationships and partnerships',
+          'Creating innovative solutions and products',
+          'Driving change and transformation initiatives'
+        ]
+      }
+    ],
+    3: [ // Target Audience
+      {
+        id: 'q16',
+        question: 'Who is your ideal audience?',
+        options: [
+          'C-suite executives and senior leadership',
+          'Mid-level managers and emerging leaders',
+          'Entrepreneurs and startup founders',
+          'Industry peers and professional colleagues',
+          'Board members and investors'
+        ]
+      },
+      {
+        id: 'q17',
+        question: 'What industries or company sizes do you want to influence?',
+        options: [
+          'Fortune 500 and large multinational corporations',
+          'Mid-market companies (100-1000 employees)',
+          'Startups and high-growth companies',
+          'Non-profit organizations and social enterprises',
+          'Government and public sector organizations'
+        ]
+      },
+      {
+        id: 'q18',
+        question: 'Are you targeting a specific geographic market or global audience?',
+        options: [
+          'Global audience with international reach',
+          'North American market focus',
+          'European or specific regional market',
+          'Asia-Pacific and emerging markets',
+          'Local/national market within my country'
+        ]
+      },
+      {
+        id: 'q19',
+        question: 'How does your target audience currently consume content?',
+        options: [
+          'LinkedIn articles and professional networking',
+          'Industry podcasts and webinar series',
+          'Video content and conference presentations',
+          'Business publications and research reports',
+          'Social media and informal digital channels'
+        ]
+      },
+      {
+        id: 'q20',
+        question: 'What level of technical depth does your audience prefer in content?',
+        options: [
+          'High-level strategic insights and big picture thinking',
+          'Tactical advice with actionable implementation steps',
+          'Technical deep-dives with detailed analysis',
+          'Case studies and real-world examples',
+          'Inspirational and motivational messaging'
+        ]
+      }
+    ],
+    4: [ // Resources & Commitment
+      {
+        id: 'q21',
+        question: 'How much time can you realistically dedicate to personal branding activities per week?',
+        options: [
+          '1-2 hours - very limited time availability',
+          '3-4 hours - moderate commitment possible',
+          '5-7 hours - substantial weekly investment',
+          '8-10 hours - significant priority and focus',
+          '10+ hours - major commitment and lifestyle change'
+        ]
+      },
+      {
+        id: 'q22',
+        question: 'Do you have budget allocated for professional photography, content creation, or marketing tools?',
+        options: [
+          '$5,000+ - substantial investment budget available',
+          '$2,000-5,000 - moderate budget for professional services',
+          '$500-2,000 - limited budget for essential tools',
+          'Under $500 - minimal budget, mostly DIY approach',
+          'No budget - need to use free resources only'
+        ]
+      },
+      {
+        id: 'q23',
+        question: 'Are you comfortable being on camera for videos or speaking at events?',
+        options: [
+          'Very comfortable - I enjoy public speaking and video',
+          'Somewhat comfortable - willing to develop these skills',
+          'Neutral - can do it but need practice and preparation',
+          'Uncomfortable - prefer written communication',
+          'Very uncomfortable - would avoid video/speaking if possible'
+        ]
+      },
+      {
+        id: 'q24',
+        question: 'How confident are you in your writing abilities for creating thought leadership content?',
+        options: [
+          'Very confident - strong writer with published experience',
+          'Confident - good writer who can create quality content',
+          'Moderate - can write but may need editing support',
+          'Limited - prefer other forms of content creation',
+          'Not confident - would need significant writing support'
+        ]
+      },
+      {
+        id: 'q25',
+        question: 'How consistent are you with maintaining professional habits and routines?',
+        options: [
+          'Very consistent - excellent at maintaining regular habits',
+          'Generally consistent - good at keeping commitments',
+          'Moderately consistent - sometimes struggle with routine',
+          'Inconsistent - have difficulty maintaining new habits',
+          'Very inconsistent - struggle with regular commitments'
+        ]
+      }
+    ]
+  };
+
+  const handleResponse = (questionId, optionIndex) => {
+    setResponses(prev => ({
+      ...prev,
+      [questionId]: optionIndex
+    }));
+  };
+
+  const nextSection = () => {
+    if (currentSection < sections.length - 1) {
+      setCurrentSection(currentSection + 1);
+    } else {
+      setShowResults(true);
+    }
+  };
+
+  const prevSection = () => {
+    if (currentSection > 0) {
+      setCurrentSection(currentSection - 1);
+    }
+  };
+
+  const getCompletionRate = () => {
+    const totalQuestions = Object.values(questions).flat().length;
+    const answeredQuestions = Object.keys(responses).length;
+    return Math.round((answeredQuestions / totalQuestions) * 100);
+  };
+
+  const analyzeResponses = () => {
+    const analysis = {
+      readinessScore: 0,
+      priorityAreas: [],
+      recommendations: [],
+      timeline: '',
+      riskFactors: [],
+      strengths: []
+    };
+
+    // Calculate readiness score based on responses
+    let totalScore = 0;
+    let responseCount = 0;
+
+    Object.entries(responses).forEach(([questionId, responseIndex]) => {
+      // Higher scores for options that indicate readiness (typically first options)
+      const score = 5 - responseIndex;
+      totalScore += score;
+      responseCount++;
+    });
+
+    analysis.readinessScore = responseCount > 0 ? Math.round((totalScore / (responseCount * 5)) * 100) : 0;
+
+    // Analyze specific patterns
+    const timeCommitment = responses['q21'] || 4;
+    const budget = responses['q22'] || 4;
+    const currentPresence = responses['q8'] || 4;
+    const consistency = responses['q25'] || 4;
+    const timeline = responses['q5'] || 2;
+
+    // Timeline assessment
+    if (timeline === 0) analysis.timeline = 'Aggressive (6 months)';
+    else if (timeline === 1) analysis.timeline = 'Standard (1 year)';
+    else if (timeline === 2) analysis.timeline = 'Strategic (2-3 years)';
+    else if (timeline === 3) analysis.timeline = 'Patient (3-5 years)';
+    else analysis.timeline = 'Flexible (ongoing)';
+
+    // Identify risk factors
+    if (timeCommitment >= 3) analysis.riskFactors.push('Limited time availability may slow progress');
+    if (budget >= 3) analysis.riskFactors.push('Budget constraints may limit professional support');
+    if (currentPresence >= 3) analysis.riskFactors.push('Low current online presence requires foundation building');
+    if (consistency >= 3) analysis.riskFactors.push('Consistency challenges may impact sustainable growth');
+
+    // Identify strengths
+    if (timeCommitment <= 1) analysis.strengths.push('High time commitment enables accelerated progress');
+    if (budget <= 1) analysis.strengths.push('Strong budget allows for professional support and tools');
+    if (currentPresence <= 1) analysis.strengths.push('Existing online presence provides strong foundation');
+    if (consistency <= 1) analysis.strengths.push('Strong consistency habits support sustainable growth');
+
+    // Priority recommendations
+    if (currentPresence >= 3) {
+      analysis.priorityAreas.push('Digital Foundation');
+      analysis.recommendations.push('Start with LinkedIn optimization and basic content strategy');
+    }
+    
+    if (timeCommitment >= 3) {
+      analysis.priorityAreas.push('Time Management');
+      analysis.recommendations.push('Focus on high-impact, time-efficient branding activities');
+    }
+
+    if (budget >= 3) {
+      analysis.priorityAreas.push('Cost-Effective Strategy');
+      analysis.recommendations.push('Leverage free tools and organic growth strategies initially');
+    }
+
+    // Content strategy recommendations
+    const writingConfidence = responses['q24'] || 2;
+    const videoComfort = responses['q23'] || 2;
+
+    if (writingConfidence <= 1) {
+      analysis.recommendations.push('Leverage strong writing skills for thought leadership articles');
+    } else if (videoComfort <= 1) {
+      analysis.recommendations.push('Focus on video content and speaking opportunities');
+    } else {
+      analysis.recommendations.push('Develop content creation skills or consider professional support');
+    }
+
+    return analysis;
+  };
+
+  const getScoreColor = (score) => {
+    if (score >= 80) return 'text-green-600 bg-green-100';
+    if (score >= 60) return 'text-yellow-600 bg-yellow-100';
+    return 'text-red-600 bg-red-100';
+  };
+
+  const getScoreLabel = (score) => {
+    if (score >= 80) return 'High Readiness';
+    if (score >= 60) return 'Moderate Readiness';
+    return 'Building Readiness';
+  };
+
+  if (showResults) {
+    const analysis = analyzeResponses();
+    const completionRate = getCompletionRate();
+
+    return (
+      <div className="max-w-4xl mx-auto p-6 bg-white">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">Your Personal Branding Assessment Results</h1>
+          <p className="text-gray-600">Comprehensive analysis and personalized recommendations</p>
+        </div>
+
+        {/* Overall Score */}
+        <div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mb-8">
+          <div className="text-center">
+            <div className={`inline-block px-6 py-3 rounded-full text-2xl font-bold ${getScoreColor(analysis.readinessScore)}`}>
+              {analysis.readinessScore}% {getScoreLabel(analysis.readinessScore)}
+            </div>
+            <p className="text-gray-600 mt-2">Assessment Completion: {completionRate}%</p>
+          </div>
+        </div>
+
+        {/* Key Insights Grid */}
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          {/* Timeline */}
+          <div className="bg-white border rounded-lg p-6">
+            <div className="flex items-center mb-3">
+              <Clock className="w-5 h-5 text-blue-500 mr-2" />
+              <h3 className="font-semibold text-gray-800">Recommended Timeline</h3>
+            </div>
+            <p className="text-2xl font-bold text-blue-600">{analysis.timeline}</p>
+          </div>
+
+          {/* Priority Areas */}
+          <div className="bg-white border rounded-lg p-6">
+            <div className="flex items-center mb-3">
+              <Target className="w-5 h-5 text-purple-500 mr-2" />
+              <h3 className="font-semibold text-gray-800">Priority Focus Areas</h3>
+            </div>
+            <div className="space-y-1">
+              {analysis.priorityAreas.length > 0 ? 
+                analysis.priorityAreas.map((area, index) => (
+                  <span key={index} className="inline-block bg-purple-100 text-purple-700 px-2 py-1 rounded text-sm mr-1">
+                    {area}
+                  </span>
+                )) : 
+                <span className="text-gray-500">Well-balanced approach recommended</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        {/* Strengths and Risk Factors */}
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          {/* Strengths */}
+          <div className="bg-green-50 border border-green-200 rounded-lg p-6">
+            <div className="flex items-center mb-4">
+              <CheckCircle className="w-5 h-5 text-green-600 mr-2" />
+              <h3 className="font-semibold text-green-800">Key Strengths</h3>
+            </div>
+            <ul className="space-y-2">
+              {analysis.strengths.length > 0 ? 
+                analysis.strengths.map((strength, index) => (
+                  <li key={index} className="flex items-start">
+                    <div className="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span className="text-green-700 text-sm">{strength}</span>
+                  </li>
+                )) :
+                <li className="text-green-700 text-sm">Strong foundation across all areas</li>
+              }
+            </ul>
+          </div>
+
+          {/* Risk Factors */}
+          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+            <div className="flex items-center mb-4">
+              <AlertTriangle className="w-5 h-5 text-yellow-600 mr-2" />
+              <h3 className="font-semibold text-yellow-800">Areas to Watch</h3>
+            </div>
+            <ul className="space-y-2">
+              {analysis.riskFactors.length > 0 ? 
+                analysis.riskFactors.map((risk, index) => (
+                  <li key={index} className="flex items-start">
+                    <div className="w-2 h-2 bg-yellow-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span className="text-yellow-700 text-sm">{risk}</span>
+                  </li>
+                )) :
+                <li className="text-yellow-700 text-sm">No significant risk factors identified</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        {/* Recommendations */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-8">
+          <div className="flex items-center mb-4">
+            <TrendingUp className="w-5 h-5 text-blue-600 mr-2" />
+            <h3 className="font-semibold text-blue-800">Personalized Recommendations</h3>
+          </div>
+          <div className="space-y-3">
+            {analysis.recommendations.map((rec, index) => (
+              <div key={index} className="bg-white rounded-lg p-3 border-l-4 border-blue-500">
+                <p className="text-gray-700 text-sm">{rec}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Next Steps */}
+        <div className="bg-gradient-to-r from-purple-500 to-blue-600 rounded-lg p-6 text-white text-center">
+          <h3 className="text-xl font-semibold mb-2">Ready to Get Started?</h3>
+          <p className="mb-4 opacity-90">Based on your assessment, we can create a personalized branding strategy that aligns with your goals and resources.</p>
+          <div className="space-x-4">
+            <button 
+              onClick={() => setShowResults(false)}
+              className="bg-white text-purple-600 px-6 py-2 rounded-lg font-medium hover:bg-gray-100 transition-colors"
+            >
+              Retake Assessment
+            </button>
+            <button className="bg-purple-700 text-white px-6 py-2 rounded-lg font-medium hover:bg-purple-800 transition-colors">
+              Schedule Strategy Session
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-4xl mx-auto p-6 bg-gray-50 min-h-screen">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">Personal Branding Assessment</h1>
+        <p className="text-gray-600">Discover your branding potential and get personalized recommendations</p>
+        
+        {/* Progress Bar */}
+        <div className="mt-4 bg-white rounded-full p-1 shadow-inner">
+          <div 
+            className="bg-gradient-to-r from-blue-500 to-purple-500 h-3 rounded-full transition-all duration-300"
+            style={{ width: `${((currentSection + 1) / sections.length) * 100}%` }}
+          ></div>
+        </div>
+        <p className="text-sm text-gray-500 mt-2">
+          Section {currentSection + 1} of {sections.length} • {getCompletionRate()}% Complete
+        </p>
+      </div>
+
+      {/* Section Navigation */}
+      <div className="flex justify-center mb-8">
+        <div className="flex space-x-2 p-1 bg-white rounded-lg shadow-sm">
+          {sections.map((section, index) => {
+            const Icon = section.icon;
+            return (
+              <button
+                key={index}
+                className={`flex items-center px-4 py-2 rounded-md text-sm font-medium transition-all ${
+                  index === currentSection
+                    ? `${section.color} text-white shadow-sm`
+                    : index < currentSection
+                    ? 'bg-gray-100 text-gray-600'
+                    : 'text-gray-400'
+                }`}
+                disabled={index > currentSection}
+              >
+                <Icon className="w-4 h-4 mr-2" />
+                {section.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Questions */}
+      <div className="bg-white rounded-xl shadow-sm p-8">
+        <div className="mb-6">
+          <h2 className="text-xl font-semibold text-gray-800 mb-2">
+            {sections[currentSection].title}
+          </h2>
+          <div className="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"></div>
+        </div>
+
+        <div className="space-y-8">
+          {questions[currentSection]?.map((question, qIndex) => (
+            <div key={question.id} className="border-b border-gray-100 pb-6 last:border-b-0">
+              <h3 className="text-lg font-medium text-gray-800 mb-4">
+                {qIndex + 1}. {question.question}
+              </h3>
+              <div className="space-y-3">
+                {question.options.map((option, optIndex) => (
+                  <label
+                    key={optIndex}
+                    className={`flex items-start p-4 rounded-lg border-2 cursor-pointer transition-all ${
+                      responses[question.id] === optIndex
+                        ? 'border-blue-500 bg-blue-50'
+                        : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name={question.id}
+                      value={optIndex}
+                      checked={responses[question.id] === optIndex}
+                      onChange={() => handleResponse(question.id, optIndex)}
+                      className="mt-1 mr-3 text-blue-600"
+                    />
+                    <span className="text-gray-700">{option}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <div className="flex justify-between mt-8">
+        <button
+          onClick={prevSection}
+          disabled={currentSection === 0}
+          className="flex items-center px-6 py-3 bg-gray-200 text-gray-600 rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-300 transition-colors"
+        >
+          <ChevronLeft className="w-4 h-4 mr-2" />
+          Previous
+        </button>
+        
+        <button
+          onClick={nextSection}
+          className="flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-medium hover:from-blue-600 hover:to-purple-600 transition-all"
+        >
+          {currentSection === sections.length - 1 ? 'View Results' : 'Next'}
+          <ChevronRight className="w-4 h-4 ml-2" />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default PersonalBrandingAssessment;
